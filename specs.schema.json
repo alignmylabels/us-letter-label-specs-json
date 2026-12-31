@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/alignmylabels/us-letter-label-specs-json/main/specs.schema.json",
+  "title": "US Letter Label Sheet Geometry Specifications",
+  "description": "Mathematically closed US Letter (8.5 x 11 in) label sheet geometry definitions.",
+  "type": "object",
+  "required": ["schemaVersion", "page", "specs"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "page": {
+      "type": "object",
+      "required": ["standard", "widthIn", "heightIn", "ptPerIn", "ptPerMm", "mmPerIn", "widthPt", "heightPt"],
+      "additionalProperties": true,
+      "properties": {
+        "standard": { "const": "US Letter" },
+        "widthIn": { "const": 8.5 },
+        "heightIn": { "const": 11.0 },
+        "ptPerIn": { "const": 72 },
+        "ptPerMm": { "type": "number", "minimum": 2.83, "maximum": 2.84 },
+        "mmPerIn": { "const": 25.4 },
+        "widthPt": { "const": 612 },
+        "heightPt": { "const": 792 },
+        "originNote": { "type": "string" }
+      }
+    },
+    "specs": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "$ref": "#/$defs/labelSpec" }
+    }
+  },
+  "$defs": {
+    "labelSpec": {
+      "type": "object",
+      "required": [
+        "code",
+        "compatibleWith",
+        "name",
+        "cols",
+        "rows",
+        "count",
+        "labelWIn",
+        "labelHIn",
+        "leftMarginIn",
+        "rightMarginIn",
+        "hGapIn",
+        "pitchHIn",
+        "topMarginIn",
+        "bottomMarginIn",
+        "vGapIn",
+        "pitchVIn"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "code": { "type": "string", "minLength": 1 },
+        "compatibleWith": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "shortName": { "type": "string" },
+        "sizeLabel": { "type": "string" },
+        "cols": { "type": "integer", "minimum": 1 },
+        "rows": { "type": "integer", "minimum": 1 },
+        "count": { "type": "integer", "minimum": 1 },
+        "labelWIn": { "type": "number", "exclusiveMinimum": 0 },
+        "labelHIn": { "type": "number", "exclusiveMinimum": 0 },
+        "leftMarginIn": { "type": "number", "minimum": 0 },
+        "rightMarginIn": { "type": "number", "minimum": 0 },
+        "hGapIn": { "type": "number", "minimum": 0 },
+        "pitchHIn": { "type": "number", "exclusiveMinimum": 0 },
+        "topMarginIn": { "type": "number", "minimum": 0 },
+        "bottomMarginIn": { "type": "number", "minimum": 0 },
+        "vGapIn": { "type": "number", "minimum": 0 },
+        "pitchVIn": { "type": "number", "exclusiveMinimum": 0 },
+        "exactFractions": {
+          "type": "object",
+          "additionalProperties": { "type": "string", "pattern": "^\\d+(/\\d+)?$" }
+        },
+        "recommendedPaddingPt": {
+          "type": "object",
+          "required": ["x", "y"],
+          "properties": {
+            "x": { "type": "number", "minimum": 0 },
+            "y": { "type": "number", "minimum": 0 }
+          }
+        },
+        "recommendedFontPt": {
+          "type": "object",
+          "required": ["default", "min"],
+          "properties": {
+            "default": { "type": "number", "exclusiveMinimum": 0 },
+            "min": { "type": "number", "exclusiveMinimum": 0 }
+          }
+        }
+      }
+    }
+  }
+}

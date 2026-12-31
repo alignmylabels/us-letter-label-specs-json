@@ -1,0 +1,47 @@
+{
+  "name": "us-letter-label-specs-json",
+  "version": "1.0.0",
+  "description": "Mathematically closed US Letter (8.5 x 11 in) label sheet geometry specifications in JSON with zero-dependency ESM helpers and JSON Schema.",
+  "type": "module",
+  "main": "./index.mjs",
+  "module": "./index.mjs",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.mjs"
+    },
+    "./specs.json": "./specs.json",
+    "./specs.schema.json": "./specs.schema.json"
+  },
+  "files": [
+    "specs.json",
+    "specs.schema.json",
+    "index.mjs",
+    "index.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test.mjs"
+  },
+  "keywords": [
+    "labels",
+    "us-letter",
+    "avery",
+    "pdf",
+    "geometry",
+    "5160",
+    "5163",
+    "5164",
+    "5395",
+    "5366",
+    "5167",
+    "json-schema"
+  ],
+  "author": "AlignMyLabels Studio <contact@alignmylabels.com>",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  }
+}
